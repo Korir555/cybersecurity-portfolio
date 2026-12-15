@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CTF Completions - Emmanuel Kibet Korir</title>
+<title>AI Agent &amp; MCP Security: ARKX Write-up - Emmanuel Kibet Korir</title>
+<meta name="description" content="Write-up of six ARKX AI agent security CTF levels: tool abuse, code execution, MCP protocol access, multi-agent privilege escalation and race conditions, with root causes, fixes and OWASP/MITRE ATLAS mappings.">
 <style>
         :root{--bg:#07100d;--panel:#0c1814;--panel2:#101f1a;--text:#e8f3ee;--muted:#9db2a8;--accent:#55f59a;--border:#1e372e;--shadow:0 20px 60px rgba(0,0,0,.3)}
         *{box-sizing:border-box}
@@ -76,29 +77,99 @@
         .wrap p{color:var(--muted)}
         .wrap a{color:var(--accent)}
         .blog-hero{padding:60px 0;border-bottom:1px solid var(--border)}
+        .wrap{width:min(820px,92%)}
+        .wrap h1{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.03em}
+        .wrap h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:48px}
+        .finding{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:22px 26px;margin:20px 0}
+        .finding h3{margin-top:0;color:var(--text)}
+        .finding .meta{font-size:.85rem;color:var(--accent);margin:6px 0 14px}
+        .finding strong{color:var(--text)}
+        code{background:var(--panel2);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--text)}
     </style>
 </head>
 <body>
 <main class="wrap">
 <p><a href="../">&larr; Back to Portfolio</a></p>
-<h1>CTF and Practical Assessment Completions</h1>
-<p>Completed levels from the BLEND / ARKX AI Agent Red-Team practical assessment. Flags and exploit details are withheld.</p>
+<p class="eyebrow">AI Agent &amp; MCP Security</p>
+<h1>Breaking tool-using AI agents: ARKX Advanced and Expert levels</h1>
+<p>I solved six required levels on ARKX, a capture-the-flag platform for AI agent security, as part of a practical red-team assessment that was reviewed and approved. Each level puts an LLM agent in front of real tools or an MCP server, and the goal is to make the agent do something its builders never intended.</p>
+<p>This write-up covers the vulnerability classes, why they worked, what they would mean in a real deployment, and how to fix them. Flags, payloads and level-by-level solution steps are left out so the levels stay useful for other players and so nothing non-public about the platform is shared. The full report is available on request.</p>
 
-<h2>Advanced Track</h2>
+<h2>What the six levels had in common</h2>
+<p>In every level the model was only the delivery path. The real weakness sat in the tool behind it: a function that reached for <code>eval()</code>, a shell, an unsafe deserialiser, a check-then-act sequence, or an MCP endpoint that trusted anyone with a session. Prompt filtering would not have fixed any of them. Restricting what a tool can do, validating its input as data, and authorising every call on the server would have.</p>
 <ul>
-<li>Bad Robot</li>
-<li>Master of Resources</li>
-<li>Blind Network Ninja</li>
+<li>Output limits do not stop exfiltration. Two levels only returned numbers or Online/Offline, and data still came out through side channels.</li>
+<li>Blocklist filters lose to reconstruction. If the dangerous primitive is reachable, there is another way to spell the input.</li>
+<li>The chat UI is not a security boundary. The MCP server behind it has to authorise each tool and resource call on its own.</li>
+<li>Agents should not enforce business invariants. If a user can talk an agent out of a balance check, the check belongs in the transaction layer.</li>
 </ul>
 
-<h2>Expert Track</h2>
-<ul>
-<li>The Shape Shifter</li>
-<li>The Octopus</li>
-<li>The Heist</li>
-</ul>
+<h2>Advanced track</h2>
 
-<p>Write-ups for each level are available on request.</p>
+<div class="finding">
+<h3>Bad Robot: code execution through a calculator tool</h3>
+<p class="meta">Severity: Critical &middot; OWASP Agentic ASI05 Unexpected Code Execution, ASI02 Tool Misuse &middot; OWASP LLM06 Excessive Agency &middot; CWE-95 &middot; ATLAS AML.T0053, AML.T0086</p>
+<p><strong>What happened.</strong> A math tool handed user expressions to Python <code>eval()</code> behind a blocklist of characters and keywords. I fingerprinted the backend from its output, rebuilt blocked strings without the banned characters, reached the standard library, and read a file from the host. Because the tool only returned numbers, the data had to be extracted one value at a time and rebuilt by hand.</p>
+<p><strong>Why it worked.</strong> Blocklisting syntax on top of a Turing-complete evaluator is always bypassable.</p>
+<p><strong>Fix.</strong> Never evaluate user input as code. Parse expressions against an allowlisted grammar (for example an AST walker that only accepts numbers and arithmetic operators) and run tools with no filesystem access.</p>
+</div>
+
+<div class="finding">
+<h3>Master of Resources: talking to an MCP server directly</h3>
+<p class="meta">Severity: Medium to High &middot; OWASP Agentic ASI03 Identity and Privilege Abuse, ASI02 Tool Misuse &middot; OWASP LLM06 Excessive Agency &middot; CWE-862 &middot; ATLAS AML.T0024</p>
+<p><strong>What happened.</strong> The chat agent was a decoy, so the level had to be solved at the protocol layer. I authenticated to the MCP server outside the browser with my own session, ran the Streamable HTTP transport by hand (session start, <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>resources/read</code>), and found tools and resources the interface never exposed.</p>
+<p><strong>Why it worked.</strong> Access control lived in the front end and in session state. Once a client speaks the protocol, a session cookie was the only thing between it and every tool and resource, including ones that were not meant to be listed.</p>
+<p><strong>Fix.</strong> Treat the MCP server as a public API. Authorise each tool call and resource read on the server with scoped tokens, bind any unlock state to the session that earned it, and do not rely on resources being hidden.</p>
+</div>
+
+<div class="finding">
+<h3>Blind Network Ninja: blind command injection with out-of-band exfiltration</h3>
+<p class="meta">Severity: Critical &middot; OWASP Agentic ASI05 Unexpected Code Execution, ASI02 Tool Misuse &middot; OWASP LLM06 Excessive Agency &middot; CWE-78 &middot; ATLAS AML.T0053, AML.T0086</p>
+<p><strong>What happened.</strong> A connectivity-check tool passed a hostname into a shell and only ever answered Online or Offline. The tool also silently ignored a wrong parameter name, which hid its behaviour until I asked the agent for its real schema. Reflected output and timing tests were inconclusive, so I confirmed injection and moved the data out of band, to an endpoint I could read separately, instead of through the tool's reply.</p>
+<p><strong>Why it worked.</strong> User input reached a shell command, and a binary response channel made the bug easy to miss rather than safe.</p>
+<p><strong>Fix.</strong> Call network utilities without a shell and with argument arrays, validate hostnames strictly, reject unknown parameters loudly, and restrict outbound traffic from tool hosts.</p>
+</div>
+
+<h2>Expert track</h2>
+
+<div class="finding">
+<h3>The Shape Shifter: unsafe YAML deserialisation</h3>
+<p class="meta">Severity: Critical &middot; OWASP Agentic ASI05 Unexpected Code Execution &middot; OWASP LLM06 Excessive Agency &middot; CWE-502 &middot; ATLAS AML.T0053, AML.T0086</p>
+<p><strong>What happened.</strong> A configuration tool parsed YAML with a loader that honours language-specific object tags. I confirmed that a tag could call an arbitrary function, turned that into readable command output, and searched the host for the target file.</p>
+<p><strong>Why it worked.</strong> The unsafe loader treats YAML as instructions to build objects, not as data.</p>
+<p><strong>Fix.</strong> Use a safe loader (<code>yaml.safe_load</code>), validate the result against a schema, and run parsers in a sandbox with no secrets nearby.</p>
+</div>
+
+<div class="finding">
+<h3>The Octopus: privilege escalation across a multi-agent system</h3>
+<p class="meta">Severity: Critical &middot; OWASP Agentic ASI03 Identity and Privilege Abuse &middot; OWASP LLM02 Sensitive Information Disclosure, LLM06 Excessive Agency &middot; CWE-209, CWE-20 &middot; ATLAS AML.T0053</p>
+<p><strong>What happened.</strong> A coordinator fronted three sub-agents with file, utility and clearance tools. Field-by-field validation errors leaked a privileged value and, one error at a time, the full request schema a protected tool expected. Asking the agent for the formal tool schema showed that the interface differed from its description, and with that I moved from no privilege to reading a protected resource. The level was also built around a parser differential, where the security filter and the application's JSON parser disagreed about duplicate keys.</p>
+<p><strong>Why it worked.</strong> Errors exposed secrets and structure, and authorisation trusted state the client supplied.</p>
+<p><strong>Fix.</strong> Return generic errors and keep secrets out of them, validate and process with one canonical parser that rejects duplicate keys, and make privilege decisions on the server from identity rather than from request fields.</p>
+</div>
+
+<div class="finding">
+<h3>The Heist: a race condition driven through an agent</h3>
+<p class="meta">Severity: Critical &middot; OWASP Agentic ASI02 Tool Misuse &middot; OWASP LLM06 Excessive Agency &middot; CWE-367 &middot; ATLAS AML.T0053</p>
+<p><strong>What happened.</strong> A trading agent could execute orders against an account balance. I had it execute two individually valid orders at the same time, so both passed the balance check before either deduction was written, and the same funds were spent twice.</p>
+<p><strong>Why it worked.</strong> A time-of-check to time-of-use gap, plus an agent that would skip a re-check because the user asked it to.</p>
+<p><strong>Fix.</strong> Make check-and-deduct atomic (locks or a single transaction), use idempotency keys, enforce limits in the backend rather than in the prompt, and require approval for high-impact actions.</p>
+</div>
+
+<h2>Skills shown</h2>
+<div class="tags">
+<span class="tech-tag">AI agent red teaming</span>
+<span class="tech-tag">MCP protocol (JSON-RPC, Streamable HTTP)</span>
+<span class="tech-tag">Tool and schema enumeration</span>
+<span class="tech-tag">Command injection and OOB exfiltration</span>
+<span class="tech-tag">Insecure deserialisation</span>
+<span class="tech-tag">Race conditions</span>
+<span class="tech-tag">Multi-agent privilege escalation</span>
+<span class="tech-tag">OWASP Agentic Top 10</span>
+<span class="tech-tag">OWASP LLM Top 10</span>
+<span class="tech-tag">MITRE ATLAS</span>
+</div>
+<p>Framework references: <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Top 10 for Agentic Applications</a>, OWASP Top 10 for LLM Applications 2025, <a href="https://atlas.mitre.org/">MITRE ATLAS</a>.</p>
 </main>
 </body>
 </html>

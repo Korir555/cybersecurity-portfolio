@@ -87,7 +87,7 @@
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#featured">Featured</a>
-                <a href="#ctf">Assessments</a>
+                <a href="#ai-security">AI Agent Security</a>
                 <a href="blog/">Blog</a>
                 <a href="#projects">All Projects</a>
                 <a href="mailto:ekorir555@gmail.com" class="resume-btn">Contact</a>
@@ -98,6 +98,7 @@
     <section class="hero">
         <h1>Emmanuel Kibet Korir</h1>
         <p class="tagline">Junior cybersecurity engineer building SOC operations, incident response, and threat intelligence expertise through hands-on labs and projects.</p>
+        <p class="tagline">I also red-team AI agents and MCP servers: tool abuse, code execution, privilege escalation and data exfiltration through LLM tool calls.</p>
         <div class="hero-cta">
             <a href="#featured" class="cta-btn primary">View Featured Projects</a>
             <a href="#projects" class="cta-btn">Explore Portfolio</a>
@@ -119,6 +120,7 @@
                     <li><strong>Compliance & Governance:</strong> GDPR, HIPAA, PCI-DSS audit frameworks, risk assessment</li>
                     <li><strong>Penetration Testing:</strong> Reconnaissance, vulnerability discovery, exploitation validation, remediation</li>
                     <li><strong>Threat Intelligence:</strong> OSINT pipelines, phishing detection (ML), threat modeling (STRIDE/PASTA)</li>
+                    <li><strong>AI Agent &amp; MCP Security:</strong> Red-teaming tool-using LLM agents and MCP servers, mapped to the OWASP Agentic Top 10 and MITRE ATLAS</li>
                 </ul>
                 
             </div>
@@ -150,6 +152,17 @@
                             <li>Threat Modeling (STRIDE, PASTA)</li>
                             <li>Network Reconnaissance</li>
                             <li>Vulnerability Exploitation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>AI Agent &amp; MCP Security</h3>
+                        <ul>
+                            <li>LLM agent and tool-call red teaming</li>
+                            <li>MCP protocol testing (JSON-RPC, Streamable HTTP)</li>
+                            <li>Code execution and exfiltration via tools</li>
+                            <li>Multi-agent privilege escalation</li>
+                            <li>OWASP Agentic Top 10, MITRE ATLAS</li>
                         </ul>
                     </div>
                     
@@ -299,6 +312,40 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section id="ai-security">
+        <div class="container">
+            <h2>AI Agent &amp; MCP Security</h2>
+            <p class="section-desc">Six Advanced and Expert levels solved on ARKX, an AI agent security CTF, as a reviewed practical red-team assessment. Each level puts an LLM agent in front of real tools or an MCP server. The write-up covers root causes, impact, fixes and framework mappings, with flags and payloads withheld.</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header"></div>
+                    <div class="project-content">
+                        <h3>Code execution through agent tools</h3>
+                        <p>Turned a calculator, a network check and a config parser into remote code execution and file read, including blind out-of-band exfiltration when the tool only returned Online or Offline.</p>
+                        <div class="project-tags"><span class="tech-tag">ASI05</span><span class="tech-tag">CWE-95</span><span class="tech-tag">CWE-78</span><span class="tech-tag">CWE-502</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header"></div>
+                    <div class="project-content">
+                        <h3>MCP protocol-level access</h3>
+                        <p>Bypassed a decoy chat UI and drove an MCP server by hand over Streamable HTTP: initialise, enumerate tools and resources, invoke, read. Shows why every MCP call needs server-side authorisation.</p>
+                        <div class="project-tags"><span class="tech-tag">MCP</span><span class="tech-tag">ASI03</span><span class="tech-tag">LLM06</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header"></div>
+                    <div class="project-content">
+                        <h3>Multi-agent escalation and races</h3>
+                        <p>Escalated from no privilege to a protected resource in a multi-agent system through leaking validation errors, and had a trading agent double-spend a balance through a time-of-check to time-of-use race.</p>
+                        <div class="project-tags"><span class="tech-tag">ASI02</span><span class="tech-tag">CWE-209</span><span class="tech-tag">CWE-367</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-links"><a href="ctf/" class="project-link">Read the full write-up</a></div>
         </div>
     </section>
 
@@ -692,18 +739,10 @@
             </div>
         </section>
 
-    <section id="ctf">
-        <div class="container">
-            <h2>Practical Assessments</h2>
-            <p class="section-desc">Completed levels from the BLEND / ARKX AI Agent Red-Team practical assessment.</p>
-            <a href="ctf/" class="project-link">View completions</a>
-        </div>
-    </section>
-
     <section id="contact">
         <div class="container">
             <h2>Get In Touch</h2>
-            <p class="section-desc">Open to opportunities in SOC operations, incident response, and security engineering.</p>
+            <p class="section-desc">Open to opportunities in SOC operations, incident response, security engineering, and AI agent security.</p>
             <div class="hero-cta">
                 <a href="mailto:ekorir555@gmail.com" class="cta-btn primary">Email</a>
                 <a href="https://github.com/Korir555" class="cta-btn">GitHub</a>
