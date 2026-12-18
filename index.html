@@ -4,31 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cybersecurity portfolio: SOC operations, incident response, compliance, penetration testing.">
-    <meta name="theme-color" content="#0a0f1c">
+    <meta name="theme-color" content="#050b08">
     <meta property="og:title" content="Emmanuel Kibet Korir | Cybersecurity Portfolio">
     <meta property="og:description" content="Cybersecurity portfolio: SOC operations, incident response, compliance, penetration testing, and AI agent and MCP security.">
     <meta property="og:type" content="website">
     <title>Emmanuel Kibet Korir | Cybersecurity Portfolio</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2322d3ee'%3EEK%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b08'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2339e58c'%3EEK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
     <style>
         :root{
-            --bg:#0a0f1c;--bg-2:#0d1424;--surface:#111a2e;--surface-2:#16213a;--text:#e7ecf5;--muted:#9aa6bd;--faint:#6f7c96;
-            --border:rgba(148,163,184,.14);--border-strong:rgba(148,163,184,.28);
-            --accent:#22d3ee;--accent-2:#818cf8;--accent-ink:#03131a;--accent-soft:rgba(34,211,238,.1);
-            --c-red-team:#f87171;--c-blue-team:#60a5fa;--c-siem:#22d3ee;--c-threat-intel:#fbbf24;--c-tools:#a78bfa;--c-grc:#34d399;--c-purple-team:#e879f9;
+            --bg:#050b08;--bg-2:#08120d;--surface:#0b1812;--surface-2:#102219;--text:#e6f4ec;--muted:#98b3a5;--faint:#6b8577;
+            --border:rgba(74,222,128,.12);--border-strong:rgba(74,222,128,.28);
+            --accent:#39e58c;--accent-2:#22d3ee;--accent-ink:#03140b;--accent-soft:rgba(57,229,140,.1);
+            --c-red-team:#f87171;--c-blue-team:#60a5fa;--c-siem:#2dd4bf;--c-threat-intel:#fbbf24;--c-tools:#a78bfa;--c-grc:#34d399;--c-purple-team:#e879f9;
             --radius:16px;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.6);
             --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
             color-scheme:dark;
         }
         [data-theme="light"]{
-            --bg:#f6f8fc;--bg-2:#eef2f8;--surface:#ffffff;--surface-2:#f1f5fb;--text:#0f172a;--muted:#475569;--faint:#64748b;
-            --border:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.18);
-            --accent:#0e7490;--accent-2:#4f46e5;--accent-ink:#ffffff;--accent-soft:rgba(14,116,144,.08);
-            --c-red-team:#dc2626;--c-blue-team:#2563eb;--c-siem:#0891b2;--c-threat-intel:#b45309;--c-tools:#7c3aed;--c-grc:#059669;--c-purple-team:#c026d3;
+            --bg:#f4faf6;--bg-2:#eaf4ee;--surface:#ffffff;--surface-2:#eef6f1;--text:#0b1f15;--muted:#3f5a4b;--faint:#5f7a6b;
+            --border:rgba(6,78,59,.1);--border-strong:rgba(6,78,59,.2);
+            --accent:#047857;--accent-2:#0e7490;--accent-ink:#ffffff;--accent-soft:rgba(4,120,87,.08);
+            --c-red-team:#dc2626;--c-blue-team:#2563eb;--c-siem:#0f766e;--c-threat-intel:#b45309;--c-tools:#7c3aed;--c-grc:#059669;--c-purple-team:#c026d3;
             --shadow:0 18px 40px -28px rgba(15,23,42,.35);
             color-scheme:light;
         }
@@ -80,7 +80,7 @@
         .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 10%,transparent 75%);opacity:.5;pointer-events:none}
         .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
         .status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:.85rem;color:var(--muted)}
-        .pulse{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+        .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(57,229,140,.6);animation:pulse 2.2s infinite}
         @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
         .eyebrow{font-size:.9rem;color:var(--accent);font-weight:600}
         .hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:22px 0 22px}
@@ -747,7 +747,7 @@
             var next=root.dataset.theme==='light'?'dark':'light';
             root.dataset.theme=next;
             try{localStorage.setItem('theme',next);}catch(e){}
-            var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=next==='light'?'#f6f8fc':'#0a0f1c';
+            var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=next==='light'?'#f4faf6':'#050b08';
         });
         // Mobile menu
         var mb=document.getElementById('menu-btn'),nl=document.getElementById('nav-links');
