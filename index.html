@@ -1,799 +1,782 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cybersecurity portfolio: SOC operations, incident response, compliance, penetration testing.">
+    <meta name="theme-color" content="#0a0f1c">
+    <meta property="og:title" content="Emmanuel Kibet Korir | Cybersecurity Portfolio">
+    <meta property="og:description" content="Cybersecurity portfolio: SOC operations, incident response, compliance, penetration testing, and AI agent and MCP security.">
+    <meta property="og:type" content="website">
     <title>Emmanuel Kibet Korir | Cybersecurity Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2322d3ee'%3EEK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
     <style>
-        :root{--bg:#07100d;--panel:#0c1814;--panel2:#101f1a;--text:#e8f3ee;--muted:#9db2a8;--accent:#55f59a;--border:#1e372e;--shadow:0 20px 60px rgba(0,0,0,.3)}
-        *{box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+        :root{
+            --bg:#0a0f1c;--bg-2:#0d1424;--surface:#111a2e;--surface-2:#16213a;--text:#e7ecf5;--muted:#9aa6bd;--faint:#6f7c96;
+            --border:rgba(148,163,184,.14);--border-strong:rgba(148,163,184,.28);
+            --accent:#22d3ee;--accent-2:#818cf8;--accent-ink:#03131a;--accent-soft:rgba(34,211,238,.1);
+            --c-red-team:#f87171;--c-blue-team:#60a5fa;--c-siem:#22d3ee;--c-threat-intel:#fbbf24;--c-tools:#a78bfa;--c-grc:#34d399;--c-purple-team:#e879f9;
+            --radius:16px;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.6);
+            --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+            color-scheme:dark;
+        }
+        [data-theme="light"]{
+            --bg:#f6f8fc;--bg-2:#eef2f8;--surface:#ffffff;--surface-2:#f1f5fb;--text:#0f172a;--muted:#475569;--faint:#64748b;
+            --border:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.18);
+            --accent:#0e7490;--accent-2:#4f46e5;--accent-ink:#ffffff;--accent-soft:rgba(14,116,144,.08);
+            --c-red-team:#dc2626;--c-blue-team:#2563eb;--c-siem:#0891b2;--c-threat-intel:#b45309;--c-tools:#7c3aed;--c-grc:#059669;--c-purple-team:#c026d3;
+            --shadow:0 18px 40px -28px rgba(15,23,42,.35);
+            color-scheme:light;
+        }
+        *,*::before,*::after{box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+        body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
         a{color:inherit;text-decoration:none}
-        .container{width:min(1120px,92%);margin:auto}
-        h1,h2,h3{line-height:1.15;margin:0}
-        h1{font-size:clamp(3rem,7vw,5.2rem);line-height:.98;letter-spacing:-.055em;margin:18px 0}
-        h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:8px 0 25px;letter-spacing:-.035em}
-        h3{font-size:1.35rem;margin:20px 0 8px}
-        section{padding:90px 0;border-bottom:1px solid var(--border)}
-        section:nth-of-type(even){background:var(--panel)}
-        .section-desc{color:var(--muted);max-width:75ch;margin-bottom:30px}
-        .site-header{position:sticky;top:0;z-index:20;background:rgba(7,16,13,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-        .site-header nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-        .site-header nav a{color:var(--muted);font-size:.95rem}
-        .site-header nav a:hover{color:var(--text)}
-        .hero{padding:110px 0 95px;border-bottom:1px solid var(--border);background:radial-gradient(circle at 80% 30%,rgba(85,245,154,.09),transparent 32%)}
-        .tagline{font-size:1.15rem;color:var(--muted);max-width:650px}
-        .hero-cta,.cta-btn,.resume-btn{display:inline-block;padding:11px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#04100a;font-weight:800;margin:30px 12px 0 0}
-        .hero-cta:hover,.cta-btn:hover,.resume-btn:hover{opacity:.9}
-        .eyebrow,.ok,.brand span{color:var(--accent)}
-        .skills-grid{display:flex;flex-wrap:wrap;gap:10px}
-        .skill-category{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:24px;min-width:240px;flex:1 1 240px}
-        .skill-category h3{margin-top:0;font-size:1.1rem;color:var(--accent)}
-        .skill-category ul{margin:0;padding-left:18px}
-        .skill-category li{color:var(--muted);margin:6px 0;font-size:.95rem}
-        .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-        .project-card{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:12px;min-height:300px;overflow:hidden;transition:.2s}
-        .project-card:hover{transform:translateY(-4px);border-color:#376b55}
-        .project-header{height:3px;background:var(--accent)}
-        .project-content{padding:26px}
-        .project-content h3{font-size:1.25rem;margin:8px 0}
-        .project-desc,.project-meta,.project-content p{color:var(--muted);font-size:.95rem}
-        .project-tags,.tags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
-        .tech-tag{padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:var(--panel2);font-size:.8rem}
-        .project-links{display:flex;gap:16px;margin-top:14px}
-        .project-link{color:var(--accent);font-weight:800;border-bottom:1px solid var(--accent);padding-bottom:2px}
-        .filter-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-        .filter-btn{padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
-        .filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent)}
-        .featured-badge{display:none}
-        footer{border-top:1px solid var(--border);padding:25px 0;color:var(--muted);font-size:.85rem}
-        footer a{color:var(--accent)}
-        a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-        @media(max-width:850px){.projects-grid{grid-template-columns:1fr}.site-header nav{height:auto;padding:14px 0}section{padding:60px 0}}
-        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-card{transition:none}}
-    
-        .resources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:30px}
-        .resource-card{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:24px}
-        .resource-card h3{font-size:1.15rem;color:var(--accent);margin-top:0}
-        .resource-card p{color:var(--muted);font-size:.95rem}
-        .resource-card a{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--accent);color:#04100a;font-weight:800}
-        #contact{text-align:center}
-        .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:30px}
-        .post-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-        .post-card:hover{transform:translateY(-4px);border-color:#376b55}
-        .post-header{height:3px;background:var(--accent)}
-        .post-content{padding:24px;display:flex;flex-direction:column;flex-grow:1}
-        .post-meta{color:var(--muted);font-size:.85rem;margin-bottom:10px}
-        .post-card h3{font-size:1.2rem;margin:0 0 10px}
-        .post-card p{color:var(--muted);font-size:.95rem;flex-grow:1}
-        .post-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-        .post-tag{padding:5px 9px;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:var(--panel2);font-size:.78rem}
-        .post-link{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--accent);color:#04100a;font-weight:800;font-size:.9rem}
-        .wrap{width:min(760px,92%);margin:auto;padding:48px 0}
-        .wrap li{color:var(--muted)}
-        .wrap h1{color:var(--accent)}
-        .wrap p{color:var(--muted)}
-        .wrap a{color:var(--accent)}
-        .blog-hero{padding:60px 0;border-bottom:1px solid var(--border)}
+        img,svg{display:block}
+        ul,ol{list-style:none;margin:0;padding:0}
+        h1,h2,h3,p{margin:0}
+        .container{width:min(1160px,100% - 40px);margin-inline:auto}
+        .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        .skip{position:absolute;left:12px;top:-60px;padding:10px 14px;background:var(--accent);color:var(--accent-ink);border-radius:8px;z-index:100;font-weight:700}
+        .skip:focus{top:12px}
+        :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+        /* Header */
+        .site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+        .site-header.scrolled{border-bottom-color:var(--border)}
+        .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+        .brand{font-family:var(--mono);font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+        .brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);font-weight:700;font-size:.85rem}
+        [data-theme="light"] .brand-mark{color:#fff}
+        .brand span.dot{color:var(--accent)}
+        .nav-links{display:flex;align-items:center;gap:4px}
+        .nav-links a{padding:8px 12px;border-radius:999px;color:var(--muted);font-size:.92rem;font-weight:500;transition:color .15s,background .15s}
+        .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface-2)}
+        .nav-actions{display:flex;align-items:center;gap:8px}
+        .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color .15s}
+        .icon-btn:hover{border-color:var(--border-strong)}
+        .icon-btn svg{width:18px;height:18px}
+        .theme-sun{display:none}[data-theme="light"] .theme-sun{display:block}[data-theme="light"] .theme-moon{display:none}
+        .menu-btn{display:none}
+        .nav-contact{display:none}
+
+        /* Buttons */
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+        .btn svg{width:17px;height:17px}
+        .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+        .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 30px -12px var(--accent)}
+        .btn-primary:hover{box-shadow:0 14px 34px -12px var(--accent)}
+        .btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
+        .btn-ghost:hover{color:var(--text);border-color:var(--border)}
+        .btn-sm{padding:9px 14px;font-size:.88rem;border-radius:10px}
+
+        /* Hero */
+        .hero{position:relative;padding:88px 0 72px;overflow:hidden}
+        .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 18%,transparent),transparent);pointer-events:none}
+        .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 10%,transparent 75%);opacity:.5;pointer-events:none}
+        .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+        .status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:.85rem;color:var(--muted)}
+        .pulse{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+        @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+        .eyebrow{font-size:.9rem;color:var(--accent);font-weight:600}
+        .hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:22px 0 22px}
+        .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .tagline{font-size:clamp(1.02rem,1.6vw,1.15rem);color:var(--muted);max-width:58ch;margin-top:12px}
+        .tagline.lead{color:var(--text)}
+        .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+        .terminal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font-family:var(--mono);font-size:.84rem}
+        .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+        .term-bar i{width:11px;height:11px;border-radius:50%;background:var(--border-strong)}
+        .term-bar i:nth-child(1){background:#f87171}.term-bar i:nth-child(2){background:#fbbf24}.term-bar i:nth-child(3){background:#34d399}
+        .term-bar span{margin-left:auto;color:var(--faint);font-size:.75rem}
+        .term-body{padding:20px 20px 22px;line-height:1.75}
+        .term-body .p{color:var(--accent)}.term-body .c{color:var(--faint)}
+        .term-body .o{color:var(--text);padding-left:16px;margin-bottom:8px}
+        .cursor{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+        @keyframes blink{50%{opacity:0}}
+
+        .stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+        .stat{background:var(--surface);padding:20px 22px}
+        .stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+        .stat span{color:var(--muted);font-size:.88rem}
+
+        /* Sections */
+        section{padding:96px 0}
+        .alt{background:var(--bg-2);border-block:1px solid var(--border)}
+        .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+        .section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-.03em;line-height:1.1;margin-top:10px;font-weight:800}
+        .section-desc{color:var(--muted);max-width:68ch;margin-top:14px}
+
+        .cat{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.02em;padding:3px 9px;border-radius:999px;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent);border:1px solid color-mix(in srgb,var(--cc) 28%,transparent);white-space:nowrap;vertical-align:middle}
+        .cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cc)}
+        .cat-red-team{--cc:var(--c-red-team)}.cat-blue-team{--cc:var(--c-blue-team)}.cat-siem{--cc:var(--c-siem)}.cat-threat-intel{--cc:var(--c-threat-intel)}.cat-tools{--cc:var(--c-tools)}.cat-grc{--cc:var(--c-grc)}.cat-purple-team{--cc:var(--c-purple-team)}
+        .num{font-family:var(--mono);font-size:.8rem;color:var(--faint);font-weight:500}
+
+        .tags{display:flex;flex-wrap:wrap;gap:6px}
+        .tags li{font-family:var(--mono);font-size:.75rem;padding:4px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted)}
+
+        .link{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.9rem;color:var(--text);padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);transition:border-color .15s,color .15s}
+        .link svg{width:15px;height:15px}
+        .link:hover{border-color:var(--accent);color:var(--accent)}
+        .link.small{padding:6px 10px;font-size:.84rem}
+
+        /* Featured */
+        .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;overflow:hidden}
+        .card[data-cat="red-team"]{--cc:var(--c-red-team)}.card[data-cat="blue-team"]{--cc:var(--c-blue-team)}.card[data-cat="siem"]{--cc:var(--c-siem)}.card[data-cat="threat-intel"]{--cc:var(--c-threat-intel)}.card[data-cat="tools"]{--cc:var(--c-tools)}.card[data-cat="grc"]{--cc:var(--c-grc)}
+        .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cc,var(--accent)) 45%,var(--border))}
+        .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+        .card h3{font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
+        .card .meta{font-family:var(--mono);font-size:.76rem;color:var(--accent);margin-top:8px;line-height:1.5}
+        .card .desc{color:var(--muted);font-size:.93rem;margin-top:12px;flex:1}
+        .card-links{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+
+        /* AI security */
+        .ai-panel{position:relative;border-radius:24px;padding:44px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--accent) 60%,transparent),color-mix(in srgb,var(--accent-2) 50%,transparent),var(--border)) border-box;border:1px solid transparent;overflow:hidden}
+        .ai-panel::before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent);pointer-events:none}
+        .ai-head{position:relative;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:34px}
+        .ai-badge{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--accent);padding:5px 11px;border-radius:999px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+        .ai-panel h2{font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-.03em;font-weight:800;margin-top:14px}
+        .ai-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .ai-card{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+        .ai-card h3{font-size:1.06rem}
+        .ai-card p{color:var(--muted);font-size:.92rem;flex:1}
+
+        /* About + skills */
+        .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+        .about-text p{color:var(--muted);font-size:1.05rem}
+        .about-text h3{font-size:1.05rem;margin:30px 0 14px}
+        .focus li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);color:var(--muted);font-size:.95rem}
+        .focus li::before{content:"›";font-family:var(--mono);color:var(--accent);font-weight:700}
+        .focus strong{color:var(--text);font-weight:600}
+        .edu{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+        .edu-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:16px}
+        .edu-ico svg{width:22px;height:22px}
+        .edu p{color:var(--muted);font-size:.95rem}
+        .edu p strong{display:block;color:var(--text);font-size:1.08rem;margin-bottom:4px}
+        .edu .btn{margin-top:22px;width:100%;justify-content:center}
+
+        .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:56px}
+        .skill{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+        .skill-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+        .skill-head h3{font-size:1rem}
+        .ico{width:36px;height:36px;padding:8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+        .chips{display:flex;flex-wrap:wrap;gap:6px}
+        .chips li{font-size:.82rem;color:var(--muted);padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+
+        /* Case studies */
+        .cases{display:grid;gap:12px}
+        .case{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-radius:14px;transition:border-color .2s}
+        .case:hover{border-color:var(--border-strong)}
+        .case>.num{font-size:1rem;color:var(--accent)}
+        .case h3{font-size:1.05rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .case p{color:var(--muted);font-size:.92rem;margin:6px 0 10px}
+        .case-links{display:flex;gap:8px}
+
+        /* Labs */
+        .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+        .filter{font:inherit;font-size:.86rem;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .15s}
+        .filter span{font-family:var(--mono);font-size:.75rem;color:var(--faint);margin-left:4px}
+        .filter:hover{color:var(--text);border-color:var(--border-strong)}
+        .filter.is-active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        .filter.is-active span{color:inherit;opacity:.75}
+        .labs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .lab{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;transition:border-color .2s,transform .2s}
+        .lab:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+        .lab[hidden]{display:none}
+        .lab-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+        .lab h3{font-size:.98rem;line-height:1.35}
+        .lab p{color:var(--muted);font-size:.86rem;margin-top:6px}
+        .lab.show{animation:fade .3s ease}
+        @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+        /* Resources + contact */
+        .cta{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .resource,.contact{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px}
+        .resource h3,.contact h2{font-size:1.4rem;letter-spacing:-.02em;margin:10px 0 10px}
+        .resource p,.contact p{color:var(--muted)}
+        .contact{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface) 60%)}
+        .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+        .resource .btn{margin-top:22px}
+        .small-note{font-size:.88rem;margin-top:10px}
+
+        footer{border-top:1px solid var(--border);padding:32px 0 40px;color:var(--faint);font-size:.86rem}
+        .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+        footer a:hover{color:var(--accent)}
+
+        .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+        .js .reveal.in{opacity:1;transform:none}
+
+        @media (max-width:1020px){
+            .grid-3,.ai-grid{grid-template-columns:repeat(2,1fr)}
+            .labs{grid-template-columns:repeat(3,1fr)}
+            .hero-grid{grid-template-columns:1fr;gap:40px}
+            .terminal{max-width:560px}
+        }
+        @media (max-width:860px){
+            .menu-btn{display:grid}
+            .nav-links{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;padding:12px 20px 20px;background:var(--bg);border-bottom:1px solid var(--border);transform:translateY(-8px);opacity:0;visibility:hidden;transition:all .2s}
+            .nav-links.open{transform:none;opacity:1;visibility:visible}
+            .nav-links a{padding:12px 14px;font-size:1rem;border-radius:10px}
+            .nav-actions .btn{display:none}
+            .nav-links .nav-contact{display:block}
+            .about-grid,.cta,.ai-head{grid-template-columns:1fr}
+            .stats{grid-template-columns:repeat(2,1fr)}
+            .case{grid-template-columns:1fr;gap:10px}
+            .case>.num{display:none}
+            section{padding:72px 0}
+            .ai-panel{padding:28px 22px;border-radius:20px}
+        }
+        @media (max-width:640px){
+            .grid-3,.ai-grid{grid-template-columns:1fr}
+            .labs{grid-template-columns:repeat(2,1fr)}
+            .hero{padding:56px 0 48px}
+            .hero-actions .btn{flex:1 1 auto;justify-content:center}
+            .stats{margin-top:44px}
+            .stat{padding:16px}
+            .stat b{font-size:1.4rem}
+            .resource,.contact{padding:24px}
+        }
+        @media (max-width:420px){.labs{grid-template-columns:1fr}}
+        @media (prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            *,*::before,*::after{animation:none!important;transition:none!important}
+            .js .reveal{opacity:1;transform:none}
+        }
     </style>
 </head>
 <body>
-    <header>
-        <nav class="nav">
-            <div>EK<span>.</span></div>
-            <div>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+        <nav class="nav container" aria-label="Main">
+            <a href="#top" class="brand" aria-label="Emmanuel Kibet Korir, home"><span class="brand-mark">EK</span><span>Emmanuel Korir<span class="dot">.</span></span></a>
+            <div class="nav-links" id="nav-links">
                 <a href="#featured">Featured</a>
                 <a href="#ai-security">AI Agent Security</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#all-projects">All Projects</a>
                 <a href="blog/">Blog</a>
-                <a href="#projects">All Projects</a>
-                <a href="mailto:ekorir555@gmail.com" class="resume-btn">Contact</a>
+                <a href="#contact" class="nav-contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+                    <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+                <a href="mailto:ekorir555@gmail.com" class="btn btn-primary btn-sm">Contact</a>
+                <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
             </div>
         </nav>
     </header>
 
+    <main id="main">
     <section class="hero">
-        <h1>Emmanuel Kibet Korir</h1>
-        <p class="tagline">Junior cybersecurity engineer building SOC operations, incident response, and threat intelligence expertise through hands-on labs and projects.</p>
-        <p class="tagline">I also red-team AI agents and MCP servers: tool abuse, code execution, privilege escalation and data exfiltration through LLM tool calls.</p>
-        <div class="hero-cta">
-            <a href="#featured" class="cta-btn primary">View Featured Projects</a>
-            <a href="#projects" class="cta-btn">Explore Portfolio</a>
-            <a href="mailto:ekorir555@gmail.com" class="cta-btn">Get In Touch</a>
-        </div>
-    </section>
-
-    <section id="about">
         <div class="container">
-            <h2>About</h2>
-            <div class="about-content">
-                <p><strong>BSc Cybersecurity & Digital Forensics</strong> (Open University of Kenya, expected 2027)</p>
-                <p>Junior cybersecurity practitioner focused on SOC operations, incident response, and GRC. Building hands-on experience through penetration testing labs, security tool development, and enterprise defense projects. Currently targeting roles in threat detection, compliance automation, and security architecture.</p>
-                
-                <h3>Experience & Focus</h3>
-                <ul>
-                    <li><strong>SOC Operations:</strong> Wazuh SIEM deployment, alert correlation, incident response procedures</li>
-                    <li><strong>Incident Response:</strong> Simulator training, playbook development, forensic analysis fundamentals</li>
-                    <li><strong>Compliance & Governance:</strong> GDPR, HIPAA, PCI-DSS audit frameworks, risk assessment</li>
-                    <li><strong>Penetration Testing:</strong> Reconnaissance, vulnerability discovery, exploitation validation, remediation</li>
-                    <li><strong>Threat Intelligence:</strong> OSINT pipelines, phishing detection (ML), threat modeling (STRIDE/PASTA)</li>
-                    <li><strong>AI Agent &amp; MCP Security:</strong> Red-teaming tool-using LLM agents and MCP servers, mapped to the OWASP Agentic Top 10 and MITRE ATLAS</li>
-                </ul>
-                
+            <div class="hero-grid">
+                <div>
+                    <span class="status"><span class="pulse" aria-hidden="true"></span>Open to opportunities</span>
+                    <h1>Emmanuel Kibet Korir</h1>
+                    <p class="tagline lead">Junior cybersecurity engineer building SOC operations, incident response, and threat intelligence expertise through hands-on labs and projects.</p>
+                    <p class="tagline">I also red-team AI agents and MCP servers: tool abuse, code execution, privilege escalation and data exfiltration through LLM tool calls.</p>
+                    <div class="hero-actions">
+                        <a href="#featured" class="btn btn-primary">View Featured Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="#projects" class="btn">Explore Portfolio</a>
+                        <a href="mailto:ekorir555@gmail.com" class="btn btn-ghost">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="terminal reveal" aria-label="Profile summary">
+                    <div class="term-bar"><i></i><i></i><i></i><span>~/korir555</span></div>
+                    <div class="term-body">
+                        <div><span class="p">$</span> whoami</div>
+                        <div class="o">Emmanuel Kibet Korir</div>
+                        <div><span class="p">$</span> cat focus.txt</div>
+                        <div class="o">SOC operations · incident response · threat intelligence · GRC · AI agent &amp; MCP security</div>
+                        <div><span class="p">$</span> cat education.txt</div>
+                        <div class="o">BSc Cybersecurity &amp; Digital Forensics<br><span class="c">Open University of Kenya, expected 2027</span></div>
+                        <div><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stats reveal">
+                <div class="stat"><b>8</b><span>Featured projects</span></div>
+                <div class="stat"><b>25</b><span>Supporting labs</span></div>
+                <div class="stat"><b>6</b><span>ARKX AI agent CTF levels</span></div>
+                <div class="stat"><b>7</b><span>Skill areas</span></div>
             </div>
         </div>
     </section>
 
-            <section id="skills">
-            <div class="container">
-                <h2>Skills & Expertise</h2>
-                <p class="section-desc">Core competencies across defensive operations, offensive testing, and compliance frameworks.</p>
-                
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Defensive Security</h3>
-                        <ul>
-                            <li>SIEM Operations & Log Analysis</li>
-                            <li>Incident Response & Threat Hunting</li>
-                            <li>Security Audit & Compliance</li>
-                            <li>Vulnerability Assessment</li>
-                            <li>Alert Tuning & Detection Engineering</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Offensive Security</h3>
-                        <ul>
-                            <li>Web Application Penetration Testing</li>
-                            <li>Digital Forensics & Analysis</li>
-                            <li>Threat Modeling (STRIDE, PASTA)</li>
-                            <li>Network Reconnaissance</li>
-                            <li>Vulnerability Exploitation</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>AI Agent &amp; MCP Security</h3>
-                        <ul>
-                            <li>LLM agent and tool-call red teaming</li>
-                            <li>MCP protocol testing (JSON-RPC, Streamable HTTP)</li>
-                            <li>Code execution and exfiltration via tools</li>
-                            <li>Multi-agent privilege escalation</li>
-                            <li>OWASP Agentic Top 10, MITRE ATLAS</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Compliance & GRC</h3>
-                        <ul>
-                            <li>GDPR, HIPAA, PCI-DSS, ISO27001</li>
-                            <li>Control Framework Implementation</li>
-                            <li>Risk Assessment & Scoring</li>
-                            <li>Audit Evidence Collection</li>
-                            <li>Governance Reporting</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Tools & Platforms</h3>
-                        <ul>
-                            <li>Wazuh, Elasticsearch, Kibana</li>
-                            <li>OWASP ZAP, Volatility, Sleuthkit</li>
-                            <li>Python, Flask, SQL, Docker</li>
-                            <li>Git, GitHub, Linux/Windows</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Threat Intelligence</h3>
-                        <ul>
-                            <li>MITRE ATT&CK Framework</li>
-                            <li>Indicator Analysis & Correlation</li>
-                            <li>Campaign Attribution</li>
-                            <li>Threat Landscape Monitoring</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Programming & Automation</h3>
-                        <ul>
-                            <li>Python (scikit-learn, TensorFlow)</li>
-                            <li>ML Model Training & Evaluation</li>
-                            <li>API Integration & Automation</li>
-                            <li>Data Analysis & Visualization</li>
-                        </ul>
-                    </div>
+    <section id="featured" class="alt">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Selected work</span>
+                    <h2>Featured Projects</h2>
+                    <p class="section-desc">8 core projects demonstrating SOC operations, incident response, threat intelligence, and compliance expertise.</p>
                 </div>
             </div>
-        </section>
-
-    <section id="featured">
-        <div class="container">
-            <h2>Featured Projects</h2>
-            <p class="section-desc">8 core projects demonstrating SOC operations, incident response, threat intelligence, and compliance expertise.</p>
-            
-            <div class="projects-grid">
-                <!-- Featured 1: Wazuh SIEM -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#17: Wazuh SIEM Dashboard</h3>
-                    <div class="project-meta">Enterprise SIEM • Log Aggregation • Compliance Reporting</div>
-                    <p class="project-desc">Real-time threat detection and log aggregation for SOC operations. Integrated with Elasticsearch, MITRE ATT&CK mapping, automated alert correlation, and compliance scoring (GDPR, HIPAA, PCI-DSS). Production-ready deployment for enterprise security monitoring.</p>
-                    <div class="project-links">
-                        <a href="projects/17-wazuh-siem-dashboard/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/wazuh-siem-dashboard" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 2: Incident Response Simulator -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#07: Incident Response Simulator</h3>
-                    <div class="project-meta">SOC Training • MITRE ATT&CK • Decision Trees</div>
-                    <p class="project-desc">Interactive training platform for SOC analysts with realistic multi-stage incidents. Covers detection, triage, containment, eradication, recovery. Hands-on incident response procedure validation with performance metrics and playbook alignment.</p>
-                    <div class="project-links">
-                        <a href="projects/07-incident-response-simulator/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/incident-response-simulator" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 3: Security Audit Dashboard -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#15: Security Audit Dashboard</h3>
-                    <div class="project-meta">Compliance Framework • GDPR • HIPAA • PCI-DSS</div>
-                    <p class="project-desc">Enterprise compliance and audit framework for multi-standard validation (GDPR, HIPAA, PCI-DSS, ISO27001, CIS). Automated control validation, evidence collection, audit trail tracking, and executive compliance dashboards.</p>
-                    <div class="project-links">
-                        <a href="projects/15-security-audit-dashboard/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/security-audit-dashboard" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 4: GRC Risk Assessment -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#25: GRC Risk Assessment Framework</h3>
-                    <div class="project-meta">Risk Management • Governance • Compliance</div>
-                    <p class="project-desc">Governance, risk, and compliance framework for enterprise risk assessment and management. Risk scoring, control mapping, asset inventory, vulnerability correlation, and executive risk dashboards for C-suite reporting.</p>
-                    <div class="project-links">
-                        <a href="projects/25-grc-risk-assessment-framework/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/grc-risk-assessment-framework" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 5: Phishing Detection Model -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#08: Phishing Detection Model</h3>
-                    <div class="project-meta">Machine Learning • NLP • Threat Intelligence</div>
-                    <p class="project-desc">ML-powered email phishing classifier using ensemble models (Random Forest, SVM, Neural Networks). NLP feature extraction, email header analysis, SPF/DKIM/DMARC validation, threat intelligence integration, and active learning from analyst feedback.</p>
-                    <div class="project-links">
-                        <a href="projects/08-phishing-detection-model/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/phishing-detection-model" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 6: Digital Forensics Lab -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#31: Digital Forensics Lab</h3>
-                    <div class="project-meta">Forensics • Linux • Evidence Analysis</div>
-                    <p class="project-desc">Linux disk and memory forensics lab with Volatility and Sleuthkit. Chain of custody procedures, evidence integrity validation, artifact extraction, timeline reconstruction, Kenya Cybercrime Act alignment. Hands-on forensic analysis procedures.</p>
-                    <div class="project-links">
-                        <a href="projects/31-digital-forensics-lab/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/digital-forensics-lab" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 7: Web App Security Scanner -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#13: Web App Security Scanner</h3>
-                    <div class="project-meta">Penetration Testing • OWASP • Automated Scanning</div>
-                    <p class="project-desc">Automated OWASP Top 10 vulnerability scanner for web applications. SQL injection, XSS, CSRF, authentication bypass detection. Manual verification techniques, remediation guidance, CI/CD pipeline integration, comprehensive HTML/PDF reporting.</p>
-                    <div class="project-links">
-                        <a href="projects/13-webapp-security-scanner/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/webapp-security-scanner" class="project-link">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Featured 8: Threat Modeling Suite -->
-                <div class="project-card">
-                    <span class="featured-badge">★ Featured</span>
-                    <h3>#32: Threat Modeling Suite</h3>
-                    <div class="project-meta">Security Architecture • STRIDE • PASTA</div>
-                    <p class="project-desc">STRIDE and PASTA threat modeling tool with data flow diagram builder. Risk assessment matrix, threat tree generation, control recommendations, architecture review templates. Security-by-design validation for enterprise applications.</p>
-                    <div class="project-links">
-                        <a href="projects/32-threat-modeling-suite/" class="project-link">Case Study</a>
-                        <a href="https://github.com/Korir555/threat-modeling-suite" class="project-link">GitHub</a>
-                    </div>
-                </div>
+            <div class="grid-3">
+        <article class="card feature" data-cat="siem">
+          <div class="card-top"><span class="num">#17</span><span class="cat cat-siem">SIEM</span></div>
+          <h3><span class="sr-only">#17: </span>Wazuh SIEM Dashboard</h3>
+          <p class="meta">Enterprise SIEM • Log Aggregation • Compliance Reporting</p>
+          <p class="desc">Real-time threat detection and log aggregation for SOC operations. Integrated with Elasticsearch, MITRE ATT&CK mapping, automated alert correlation, and compliance scoring (GDPR, HIPAA, PCI-DSS). Production-ready deployment for enterprise security monitoring.</p>
+          <div class="card-links"><a href="projects/17-wazuh-siem-dashboard/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/wazuh-siem-dashboard" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="siem">
+          <div class="card-top"><span class="num">#07</span><span class="cat cat-siem">SIEM</span></div>
+          <h3><span class="sr-only">#07: </span>Incident Response Simulator</h3>
+          <p class="meta">SOC Training • MITRE ATT&CK • Decision Trees</p>
+          <p class="desc">Interactive training platform for SOC analysts with realistic multi-stage incidents. Covers detection, triage, containment, eradication, recovery. Hands-on incident response procedure validation with performance metrics and playbook alignment.</p>
+          <div class="card-links"><a href="projects/07-incident-response-simulator/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/incident-response-simulator" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="grc">
+          <div class="card-top"><span class="num">#15</span><span class="cat cat-grc">GRC</span></div>
+          <h3><span class="sr-only">#15: </span>Security Audit Dashboard</h3>
+          <p class="meta">Compliance Framework • GDPR • HIPAA • PCI-DSS</p>
+          <p class="desc">Enterprise compliance and audit framework for multi-standard validation (GDPR, HIPAA, PCI-DSS, ISO27001, CIS). Automated control validation, evidence collection, audit trail tracking, and executive compliance dashboards.</p>
+          <div class="card-links"><a href="projects/15-security-audit-dashboard/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/security-audit-dashboard" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="grc">
+          <div class="card-top"><span class="num">#25</span><span class="cat cat-grc">GRC</span></div>
+          <h3><span class="sr-only">#25: </span>GRC Risk Assessment Framework</h3>
+          <p class="meta">Risk Management • Governance • Compliance</p>
+          <p class="desc">Governance, risk, and compliance framework for enterprise risk assessment and management. Risk scoring, control mapping, asset inventory, vulnerability correlation, and executive risk dashboards for C-suite reporting.</p>
+          <div class="card-links"><a href="projects/25-grc-risk-assessment-framework/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/grc-risk-assessment-framework" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="threat-intel">
+          <div class="card-top"><span class="num">#08</span><span class="cat cat-threat-intel">Threat Intel</span></div>
+          <h3><span class="sr-only">#08: </span>Phishing Detection Model</h3>
+          <p class="meta">Machine Learning • NLP • Threat Intelligence</p>
+          <p class="desc">ML-powered email phishing classifier using ensemble models (Random Forest, SVM, Neural Networks). NLP feature extraction, email header analysis, SPF/DKIM/DMARC validation, threat intelligence integration, and active learning from analyst feedback.</p>
+          <div class="card-links"><a href="projects/08-phishing-detection-model/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/phishing-detection-model" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="blue-team">
+          <div class="card-top"><span class="num">#31</span><span class="cat cat-blue-team">Blue Team</span></div>
+          <h3><span class="sr-only">#31: </span>Digital Forensics Lab</h3>
+          <p class="meta">Forensics • Linux • Evidence Analysis</p>
+          <p class="desc">Linux disk and memory forensics lab with Volatility and Sleuthkit. Chain of custody procedures, evidence integrity validation, artifact extraction, timeline reconstruction, Kenya Cybercrime Act alignment. Hands-on forensic analysis procedures.</p>
+          <div class="card-links"><a href="projects/31-digital-forensics-lab/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/digital-forensics-lab" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="red-team">
+          <div class="card-top"><span class="num">#13</span><span class="cat cat-red-team">Red Team</span></div>
+          <h3><span class="sr-only">#13: </span>Web App Security Scanner</h3>
+          <p class="meta">Penetration Testing • OWASP • Automated Scanning</p>
+          <p class="desc">Automated OWASP Top 10 vulnerability scanner for web applications. SQL injection, XSS, CSRF, authentication bypass detection. Manual verification techniques, remediation guidance, CI/CD pipeline integration, comprehensive HTML/PDF reporting.</p>
+          <div class="card-links"><a href="projects/13-webapp-security-scanner/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/webapp-security-scanner" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
+        <article class="card feature" data-cat="threat-intel">
+          <div class="card-top"><span class="num">#32</span><span class="cat cat-threat-intel">Threat Intel</span></div>
+          <h3><span class="sr-only">#32: </span>Threat Modeling Suite</h3>
+          <p class="meta">Security Architecture • STRIDE • PASTA</p>
+          <p class="desc">STRIDE and PASTA threat modeling tool with data flow diagram builder. Risk assessment matrix, threat tree generation, control recommendations, architecture review templates. Security-by-design validation for enterprise applications.</p>
+          <div class="card-links"><a href="projects/32-threat-modeling-suite/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/threat-modeling-suite" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+        </article>
             </div>
         </div>
     </section>
 
     <section id="ai-security">
         <div class="container">
-            <h2>AI Agent &amp; MCP Security</h2>
-            <p class="section-desc">Six Advanced and Expert levels solved on ARKX, an AI agent security CTF, as a reviewed practical red-team assessment. Each level puts an LLM agent in front of real tools or an MCP server. The write-up covers root causes, impact, fixes and framework mappings, with flags and payloads withheld.</p>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header"></div>
-                    <div class="project-content">
-                        <h3>Code execution through agent tools</h3>
-                        <p>Turned a calculator, a network check and a config parser into remote code execution and file read, including blind out-of-band exfiltration when the tool only returned Online or Offline.</p>
-                        <div class="project-tags"><span class="tech-tag">ASI05</span><span class="tech-tag">CWE-95</span><span class="tech-tag">CWE-78</span><span class="tech-tag">CWE-502</span></div>
+            <div class="ai-panel">
+                <div class="ai-head">
+                    <div>
+                        <span class="ai-badge">ARKX · AI agent security CTF</span>
+                        <h2>AI Agent &amp; MCP Security</h2>
+                        <p class="section-desc">Six Advanced and Expert levels solved on ARKX, an AI agent security CTF, as a reviewed practical red-team assessment. Each level puts an LLM agent in front of real tools or an MCP server. The write-up covers root causes, impact, fixes and framework mappings, with flags and payloads withheld.</p>
                     </div>
+                    <a href="ctf/" class="btn btn-primary">Read the full write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
-                <div class="project-card">
-                    <div class="project-header"></div>
-                    <div class="project-content">
-                        <h3>MCP protocol-level access</h3>
-                        <p>Bypassed a decoy chat UI and drove an MCP server by hand over Streamable HTTP: initialise, enumerate tools and resources, invoke, read. Shows why every MCP call needs server-side authorisation.</p>
-                        <div class="project-tags"><span class="tech-tag">MCP</span><span class="tech-tag">ASI03</span><span class="tech-tag">LLM06</span></div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header"></div>
-                    <div class="project-content">
-                        <h3>Multi-agent escalation and races</h3>
-                        <p>Escalated from no privilege to a protected resource in a multi-agent system through leaking validation errors, and had a trading agent double-spend a balance through a time-of-check to time-of-use race.</p>
-                        <div class="project-tags"><span class="tech-tag">ASI02</span><span class="tech-tag">CWE-209</span><span class="tech-tag">CWE-367</span></div>
-                    </div>
+                <div class="ai-grid">
+          <article class="ai-card reveal">
+            <h3>Code execution through agent tools</h3>
+            <p>Turned a calculator, a network check and a config parser into remote code execution and file read, including blind out-of-band exfiltration when the tool only returned Online or Offline.</p>
+            <ul class="tags"><li>ASI05</li><li>CWE-95</li><li>CWE-78</li><li>CWE-502</li></ul>
+          </article>
+          <article class="ai-card reveal">
+            <h3>MCP protocol-level access</h3>
+            <p>Bypassed a decoy chat UI and drove an MCP server by hand over Streamable HTTP: initialise, enumerate tools and resources, invoke, read. Shows why every MCP call needs server-side authorisation.</p>
+            <ul class="tags"><li>MCP</li><li>ASI03</li><li>LLM06</li></ul>
+          </article>
+          <article class="ai-card reveal">
+            <h3>Multi-agent escalation and races</h3>
+            <p>Escalated from no privilege to a protected resource in a multi-agent system through leaking validation errors, and had a trading agent double-spend a balance through a time-of-check to time-of-use race.</p>
+            <ul class="tags"><li>ASI02</li><li>CWE-209</li><li>CWE-367</li></ul>
+          </article>
                 </div>
             </div>
-            <div class="project-links"><a href="ctf/" class="project-link">Read the full write-up</a></div>
         </div>
     </section>
 
-            <section id="projects">
-            <div class="container">
-                <h2>Project Case Studies</h2>
-                <p class="section-desc">Deep case studies of 8 production-grade security projects with detailed methodology and business impact analysis.</p>
-                
-                <div class="projects-grid">
-                    <!-- Featured 1: Wazuh SIEM -->
-                    <div class="project-card" data-category="siem">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#17: Wazuh SIEM Dashboard</h3>
-                            <p>Enterprise-grade SIEM with real-time threat detection, log aggregation, compliance automation (GDPR/HIPAA/PCI-DSS), and automated incident response.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Wazuh</span>
-                                <span class="tech-tag">Elasticsearch</span>
-                                <span class="tech-tag">Python</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/17-wazuh-siem-dashboard/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/wazuh-siem-dashboard" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 2: Incident Response Simulator -->
-                    <div class="project-card" data-category="siem">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#07: Incident Response Simulator</h3>
-                            <p>Interactive SOC training platform with multi-stage APT scenarios, decision trees, and performance metrics. MITRE ATT&CK aligned with real-world incident progression.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Flask</span>
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">MITRE ATT&CK</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/07-incident-response-simulator/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/incident-response-simulator" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 3: Security Audit Dashboard -->
-                    <div class="project-card" data-category="grc">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#15: Security Audit Dashboard</h3>
-                            <p>Multi-framework compliance automation supporting GDPR, HIPAA, PCI-DSS, ISO27001. Automated control validation, evidence collection, and executive reporting.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Compliance</span>
-                                <span class="tech-tag">GDPR/HIPAA</span>
-                                <span class="tech-tag">Flask</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/15-security-audit-dashboard/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/security-audit-dashboard" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 4: GRC Risk Assessment Framework -->
-                    <div class="project-card" data-category="grc">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#25: GRC Risk Assessment Framework</h3>
-                            <p>Enterprise risk quantification with asset inventory, vulnerability correlation, risk scoring, and control mapping. Executive dashboards for risk prioritization and board reporting.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Risk Management</span>
-                                <span class="tech-tag">GRC</span>
-                                <span class="tech-tag">Python</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/25-grc-risk-assessment-framework/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/grc-risk-assessment-framework" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 5: Phishing Detection Model -->
-                    <div class="project-card" data-category="threat-intel">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#08: Phishing Detection Model</h3>
-                            <p>ML ensemble (Random Forest + SVM + Neural Network) for email threat detection, with NLP feature extraction, URL analysis, and active learning feedback loops.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">ML/AI</span>
-                                <span class="tech-tag">scikit-learn</span>
-                                <span class="tech-tag">NLP</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/08-phishing-detection-model/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/phishing-detection-model" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 6: Digital Forensics Lab -->
-                    <div class="project-card" data-category="blue-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#31: Digital Forensics Lab</h3>
-                            <p>Linux disk and memory forensics with Volatility and Sleuthkit. Chain of custody, artifact extraction, and timeline reconstruction aligned to Kenya Cybercrime Act.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Forensics</span>
-                                <span class="tech-tag">Linux</span>
-                                <span class="tech-tag">Volatility</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/31-digital-forensics-lab/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/digital-forensics-lab" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 7: Web App Security Scanner -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#13: Web App Security Scanner</h3>
-                            <p>OWASP Top 10 automated scanning with manual verification. Vulnerability prioritization (CVSS scoring), remediation guidance, and professional reporting for penetration testing engagements.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Web Security</span>
-                                <span class="tech-tag">OWASP</span>
-                                <span class="tech-tag">Python</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/13-webapp-security-scanner/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/webapp-security-scanner" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured 8: Threat Modeling Suite -->
-                    <div class="project-card" data-category="threat-intel">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#32: Threat Modeling Suite</h3>
-                            <p>STRIDE/PASTA threat modeling tool with DFD builder, risk assessment matrices, and architecture review. Compliance framework mapping for security-by-design.</p>
-                            <div class="project-tags">
-                                <span class="tech-tag">Threat Modeling</span>
-                                <span class="tech-tag">STRIDE</span>
-                                <span class="tech-tag">Flask</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/32-threat-modeling-suite/" class="project-link">Case Study</a>
-                                <a href="https://github.com/Korir555/threat-modeling-suite" class="project-link">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="all-projects">
-            <div class="container">
-                <h2>All Projects + Supporting Labs</h2>
-                <p class="section-desc">25 additional security labs organized by category. Filter by area of focus.</p>
-                
-                <div class="filter-buttons">
-                    <button class="filter-btn active" onclick="filterProjects('all')">All</button>
-                    <button class="filter-btn" onclick="filterProjects('red-team')">Red Team</button>
-                    <button class="filter-btn" onclick="filterProjects('blue-team')">Blue Team</button>
-                    <button class="filter-btn" onclick="filterProjects('siem')">SIEM</button>
-                    <button class="filter-btn" onclick="filterProjects('threat-intel')">Threat Intel</button>
-                    <button class="filter-btn" onclick="filterProjects('tools')">Tools</button>
-                    <button class="filter-btn" onclick="filterProjects('grc')">GRC</button>
-                    <button class="filter-btn" onclick="filterProjects('purple-team')">Purple Team</button>
-                </div>
-                
-                <div class="projects-grid">
-                    <!-- Supporting labs will go here -->
-                                    <!-- Nmap Network Reconnaissance -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#01: Nmap Network Reconnaissance</h3>
-                            <p>Network mapping, host discovery, service enumeration.</p>
-                        </div>
-                    </div>
-                    <!-- Metasploit Exploitation Lab -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#02: Metasploit Exploitation Lab</h3>
-                            <p>Payload generation, vulnerability exploitation, privilege escalation.</p>
-                        </div>
-                    </div>
-                    <!-- Social Engineering Simulation -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#03: Social Engineering Simulation</h3>
-                            <p>Phishing campaigns, pretext calls, physical security testing.</p>
-                        </div>
-                    </div>
-                    <!-- WiFi Security Testing -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#04: WiFi Security Testing</h3>
-                            <p>WPA2/WPA3 cracking, rogue AP detection, wireless threats.</p>
-                        </div>
-                    </div>
-                    <!-- Burp Suite Web Testing -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#05: Burp Suite Web Testing</h3>
-                            <p>Proxy interception, SQL injection, XSS, CSRF testing.</p>
-                        </div>
-                    </div>
-                    <!-- Active Directory Exploitation -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#06: Active Directory Exploitation</h3>
-                            <p>Kerberoasting, LDAP injection, privilege escalation.</p>
-                        </div>
-                    </div>
-                    <!-- Firewall & IDS Evasion -->
-                    <div class="project-card" data-category="red-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#09: Firewall & IDS Evasion</h3>
-                            <p>Fragmentation, obfuscation, detection bypass techniques.</p>
-                        </div>
-                    </div>
-                    <!-- Endpoint Detection & Response -->
-                    <div class="project-card" data-category="blue-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#12: Endpoint Detection & Response</h3>
-                            <p>Process monitoring, file integrity, behavioral analysis.</p>
-                        </div>
-                    </div>
-                    <!-- Log Analysis & Parsing -->
-                    <div class="project-card" data-category="blue-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#19: Log Analysis & Parsing</h3>
-                            <p>Syslog, JSON parsing, timeline reconstruction.</p>
-                        </div>
-                    </div>
-                    <!-- Security Operations Playbooks -->
-                    <div class="project-card" data-category="blue-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#30: Security Operations Playbooks</h3>
-                            <p>Runbook automation, incident response workflows.</p>
-                        </div>
-                    </div>
-                    <!-- Splunk SIEM Implementation -->
-                    <div class="project-card" data-category="siem">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#18: Splunk SIEM Implementation</h3>
-                            <p>Data ingestion, searching, alerting, dashboards.</p>
-                        </div>
-                    </div>
-                    <!-- Alert Correlation & Tuning -->
-                    <div class="project-card" data-category="siem">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#23: Alert Correlation & Tuning</h3>
-                            <p>Rule optimization, false positive reduction, MITRE mapping.</p>
-                        </div>
-                    </div>
-                    <!-- Log Aggregation Pipeline -->
-                    <div class="project-card" data-category="siem">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#29: Log Aggregation Pipeline</h3>
-                            <p>Logstash, data normalization, retention policies.</p>
-                        </div>
-                    </div>
-                    <!-- OSINT & Threat Intelligence -->
-                    <div class="project-card" data-category="threat-intel">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#14: OSINT & Threat Intelligence</h3>
-                            <p>Open source intelligence gathering, threat feeds, TTPs.</p>
-                        </div>
-                    </div>
-                    <!-- Phishing Campaign Analysis -->
-                    <div class="project-card" data-category="threat-intel">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#20: Phishing Campaign Analysis</h3>
-                            <p>Email headers, infrastructure mapping, attribution.</p>
-                        </div>
-                    </div>
-                    <!-- Malware Reverse Engineering -->
-                    <div class="project-card" data-category="threat-intel">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#24: Malware Reverse Engineering</h3>
-                            <p>Binary analysis, behavior analysis, IOC extraction.</p>
-                        </div>
-                    </div>
-                    <!-- Hashcat Password Cracking -->
-                    <div class="project-card" data-category="tools">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#10: Hashcat Password Cracking</h3>
-                            <p>Hash identification, wordlist optimization, GPU acceleration.</p>
-                        </div>
-                    </div>
-                    <!-- Snort/Suricata IDS -->
-                    <div class="project-card" data-category="tools">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#11: Snort/Suricata IDS</h3>
-                            <p>Rule writing, packet analysis, detection validation.</p>
-                        </div>
-                    </div>
-                    <!-- Wireshark Network Analysis -->
-                    <div class="project-card" data-category="tools">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#16: Wireshark Network Analysis</h3>
-                            <p>Packet capture, protocol analysis, anomaly detection.</p>
-                        </div>
-                    </div>
-                    <!-- Nessus Vulnerability Scanning -->
-                    <div class="project-card" data-category="tools">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#21: Nessus Vulnerability Scanning</h3>
-                            <p>Scan configuration, result analysis, remediation tracking.</p>
-                        </div>
-                    </div>
-                    <!-- Security Baseline Hardening -->
-                    <div class="project-card" data-category="tools">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#22: Security Baseline Hardening</h3>
-                            <p>CIS benchmarks, system hardening, configuration compliance.</p>
-                        </div>
-                    </div>
-                    <!-- ISO27001 Implementation -->
-                    <div class="project-card" data-category="grc">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#26: ISO27001 Implementation</h3>
-                            <p>ISMS setup, control selection, compliance documentation.</p>
-                        </div>
-                    </div>
-                    <!-- Risk Register Management -->
-                    <div class="project-card" data-category="grc">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#27: Risk Register Management</h3>
-                            <p>Risk identification, likelihood/impact scoring, mitigation planning.</p>
-                        </div>
-                    </div>
-                    <!-- Vulnerability Management Program -->
-                    <div class="project-card" data-category="grc">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#28: Vulnerability Management Program</h3>
-                            <p>Scanning automation, prioritization, SLA tracking.</p>
-                        </div>
-                    </div>
-                    <!-- Red Team vs Blue Team Exercise -->
-                    <div class="project-card" data-category="purple-team">
-                        <div class="project-header"></div>
-                        <div class="project-content">
-                            <h3>#33: Red Team vs Blue Team Exercise</h3>
-                            <p>Simulated attack campaign, defense evaluation, improvement roadmap.</p>
-                        </div>
-                    </div>
-</div>
-            </div>
-        </section>
-
-        <!-- Resources Section -->
-        <section id="resources">
-            <div class="container">
-                <h2>Resources</h2>
-                <p>Additional documentation, reports, and guides:</p>
-                <div class="resources-grid">
-                    <div class="resource-card">
-                        <h3>Resume (PDF)</h3>
-                        <p>Professional resume with skills, experience, education, and portfolio highlights.</p>
-                        <a href="downloads/Emmanuel_Kibet_Korir_Resume.pdf">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    <section id="contact">
+    <section id="about" class="alt">
         <div class="container">
-            <h2>Get In Touch</h2>
-            <p class="section-desc">Open to opportunities in SOC operations, incident response, security engineering, and AI agent security.</p>
-            <div class="hero-cta">
-                <a href="mailto:ekorir555@gmail.com" class="cta-btn primary">Email</a>
-                <a href="https://github.com/Korir555" class="cta-btn">GitHub</a>
-                <a href="https://www.linkedin.com/in/emmanuel-korir-a98b32229/" class="cta-btn">LinkedIn</a>
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-head" style="margin-bottom:18px"><h2>About</h2></div>
+                    <p>Junior cybersecurity practitioner focused on SOC operations, incident response, and GRC. Building hands-on experience through penetration testing labs, security tool development, and enterprise defense projects. Currently targeting roles in threat detection, compliance automation, and security architecture.</p>
+                    <h3>Experience & Focus</h3>
+                    <ul class="focus">
+                        <li><span><strong>SOC Operations:</strong> Wazuh SIEM deployment, alert correlation, incident response procedures</span></li>
+                        <li><span><strong>Incident Response:</strong> Simulator training, playbook development, forensic analysis fundamentals</span></li>
+                        <li><span><strong>Compliance & Governance:</strong> GDPR, HIPAA, PCI-DSS audit frameworks, risk assessment</span></li>
+                        <li><span><strong>Penetration Testing:</strong> Reconnaissance, vulnerability discovery, exploitation validation, remediation</span></li>
+                        <li><span><strong>Threat Intelligence:</strong> OSINT pipelines, phishing detection (ML), threat modeling (STRIDE/PASTA)</span></li>
+                        <li><span><strong>AI Agent &amp; MCP Security:</strong> Red-teaming tool-using LLM agents and MCP servers, mapped to the OWASP Agentic Top 10 and MITRE ATLAS</span></li>
+                    </ul>
+                </div>
+                <aside class="edu reveal">
+                    <div class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+                    <p><strong>BSc Cybersecurity & Digital Forensics</strong>Open University of Kenya, expected 2027</p>
+                    <a href="downloads/Emmanuel_Kibet_Korir_Resume.pdf" class="btn">Download resume (PDF)</a>
+                </aside>
+            </div>
+
+            <div id="skills">
+                <div class="section-head" style="margin:72px 0 0">
+                    <div>
+                        <h2>Skills & Expertise</h2>
+                        <p class="section-desc">Core competencies across defensive operations, offensive testing, and compliance frameworks.</p>
+                    </div>
+                </div>
+                <div class="skills" style="margin-top:36px">
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3 4 6v6c0 5 3.4 8.5 8 9.5 4.6-1 8-4.5 8-9.5V6z"/></svg><h3>Defensive Security</h3></div>
+          <ul class="chips"><li>SIEM Operations & Log Analysis</li><li>Incident Response & Threat Hunting</li><li>Security Audit & Compliance</li><li>Vulnerability Assessment</li><li>Alert Tuning & Detection Engineering</li></ul>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><h3>Offensive Security</h3></div>
+          <ul class="chips"><li>Web Application Penetration Testing</li><li>Digital Forensics & Analysis</li><li>Threat Modeling (STRIDE, PASTA)</li><li>Network Reconnaissance</li><li>Vulnerability Exploitation</li></ul>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg><h3>AI Agent &amp; MCP Security</h3></div>
+          <ul class="chips"><li>LLM agent and tool-call red teaming</li><li>MCP protocol testing (JSON-RPC, Streamable HTTP)</li><li>Code execution and exfiltration via tools</li><li>Multi-agent privilege escalation</li><li>OWASP Agentic Top 10, MITRE ATLAS</li></ul>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg><h3>Compliance & GRC</h3></div>
+          <ul class="chips"><li>GDPR, HIPAA, PCI-DSS, ISO27001</li><li>Control Framework Implementation</li><li>Risk Assessment & Scoring</li><li>Audit Evidence Collection</li><li>Governance Reporting</li></ul>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><h3>Tools & Platforms</h3></div>
+          <ul class="chips"><li>Wazuh, Elasticsearch, Kibana</li><li>OWASP ZAP, Volatility, Sleuthkit</li><li>Python, Flask, SQL, Docker</li><li>Git, GitHub, Linux/Windows</li></ul>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Threat Intelligence</h3></div>
+          <ul class="chips"><li>MITRE ATT&CK Framework</li><li>Indicator Analysis & Correlation</li><li>Campaign Attribution</li><li>Threat Landscape Monitoring</li></ul>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><h3>Programming & Automation</h3></div>
+          <ul class="chips"><li>Python (scikit-learn, TensorFlow)</li><li>ML Model Training & Evaluation</li><li>API Integration & Automation</li><li>Data Analysis & Visualization</li></ul>
+        </article>
+                </div>
             </div>
         </div>
     </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Deep dives</span>
+                    <h2>Project Case Studies</h2>
+                    <p class="section-desc">Deep case studies of 8 production-grade security projects with detailed methodology and business impact analysis.</p>
+                </div>
+            </div>
+            <ol class="cases">
+          <li class="case reveal">
+            <span class="num">#17</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#17: </span>Wazuh SIEM Dashboard <span class="cat cat-siem">SIEM</span></h3>
+              <p>Enterprise-grade SIEM with real-time threat detection, log aggregation, compliance automation (GDPR/HIPAA/PCI-DSS), and automated incident response.</p>
+              <ul class="tags"><li>Wazuh</li><li>Elasticsearch</li><li>Python</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/17-wazuh-siem-dashboard/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/wazuh-siem-dashboard" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#07</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#07: </span>Incident Response Simulator <span class="cat cat-siem">SIEM</span></h3>
+              <p>Interactive SOC training platform with multi-stage APT scenarios, decision trees, and performance metrics. MITRE ATT&CK aligned with real-world incident progression.</p>
+              <ul class="tags"><li>Flask</li><li>Python</li><li>MITRE ATT&CK</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/07-incident-response-simulator/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/incident-response-simulator" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#15</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#15: </span>Security Audit Dashboard <span class="cat cat-grc">GRC</span></h3>
+              <p>Multi-framework compliance automation supporting GDPR, HIPAA, PCI-DSS, ISO27001. Automated control validation, evidence collection, and executive reporting.</p>
+              <ul class="tags"><li>Compliance</li><li>GDPR/HIPAA</li><li>Flask</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/15-security-audit-dashboard/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/security-audit-dashboard" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#25</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#25: </span>GRC Risk Assessment Framework <span class="cat cat-grc">GRC</span></h3>
+              <p>Enterprise risk quantification with asset inventory, vulnerability correlation, risk scoring, and control mapping. Executive dashboards for risk prioritization and board reporting.</p>
+              <ul class="tags"><li>Risk Management</li><li>GRC</li><li>Python</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/25-grc-risk-assessment-framework/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/grc-risk-assessment-framework" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#08</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#08: </span>Phishing Detection Model <span class="cat cat-threat-intel">Threat Intel</span></h3>
+              <p>ML ensemble (Random Forest + SVM + Neural Network) for email threat detection, with NLP feature extraction, URL analysis, and active learning feedback loops.</p>
+              <ul class="tags"><li>ML/AI</li><li>scikit-learn</li><li>NLP</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/08-phishing-detection-model/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/phishing-detection-model" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#31</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#31: </span>Digital Forensics Lab <span class="cat cat-blue-team">Blue Team</span></h3>
+              <p>Linux disk and memory forensics with Volatility and Sleuthkit. Chain of custody, artifact extraction, and timeline reconstruction aligned to Kenya Cybercrime Act.</p>
+              <ul class="tags"><li>Forensics</li><li>Linux</li><li>Volatility</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/31-digital-forensics-lab/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/digital-forensics-lab" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#13</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#13: </span>Web App Security Scanner <span class="cat cat-red-team">Red Team</span></h3>
+              <p>OWASP Top 10 automated scanning with manual verification. Vulnerability prioritization (CVSS scoring), remediation guidance, and professional reporting for penetration testing engagements.</p>
+              <ul class="tags"><li>Web Security</li><li>OWASP</li><li>Python</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/13-webapp-security-scanner/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/webapp-security-scanner" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+          <li class="case reveal">
+            <span class="num">#32</span>
+            <div class="case-body">
+              <h3><span class="sr-only">#32: </span>Threat Modeling Suite <span class="cat cat-threat-intel">Threat Intel</span></h3>
+              <p>STRIDE/PASTA threat modeling tool with DFD builder, risk assessment matrices, and architecture review. Compliance framework mapping for security-by-design.</p>
+              <ul class="tags"><li>Threat Modeling</li><li>STRIDE</li><li>Flask</li></ul>
+            </div>
+            <div class="case-links"><a href="projects/32-threat-modeling-suite/" class="link small"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/threat-modeling-suite" class="link small" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
+          </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="all-projects" class="alt">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Lab index</span>
+                    <h2>All Projects + Supporting Labs</h2>
+                    <p class="section-desc">25 additional security labs organized by category. Filter by area of focus.</p>
+                </div>
+            </div>
+            <div class="filters" role="group" aria-label="Filter labs by category"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span>25</span></button><button type="button" class="filter" data-filter="red-team" aria-pressed="false">Red Team <span>7</span></button><button type="button" class="filter" data-filter="blue-team" aria-pressed="false">Blue Team <span>3</span></button><button type="button" class="filter" data-filter="siem" aria-pressed="false">SIEM <span>3</span></button><button type="button" class="filter" data-filter="threat-intel" aria-pressed="false">Threat Intel <span>3</span></button><button type="button" class="filter" data-filter="tools" aria-pressed="false">Tools <span>5</span></button><button type="button" class="filter" data-filter="grc" aria-pressed="false">GRC <span>3</span></button><button type="button" class="filter" data-filter="purple-team" aria-pressed="false">Purple Team <span>1</span></button></div>
+            <div class="labs" id="labs">
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#01</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#01: </span>Nmap Network Reconnaissance</h3>
+            <p>Network mapping, host discovery, service enumeration.</p>
+          </article>
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#02</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#02: </span>Metasploit Exploitation Lab</h3>
+            <p>Payload generation, vulnerability exploitation, privilege escalation.</p>
+          </article>
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#03</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#03: </span>Social Engineering Simulation</h3>
+            <p>Phishing campaigns, pretext calls, physical security testing.</p>
+          </article>
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#04</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#04: </span>WiFi Security Testing</h3>
+            <p>WPA2/WPA3 cracking, rogue AP detection, wireless threats.</p>
+          </article>
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#05</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#05: </span>Burp Suite Web Testing</h3>
+            <p>Proxy interception, SQL injection, XSS, CSRF testing.</p>
+          </article>
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#06</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#06: </span>Active Directory Exploitation</h3>
+            <p>Kerberoasting, LDAP injection, privilege escalation.</p>
+          </article>
+          <article class="lab" data-category="red-team">
+            <div class="lab-top"><span class="num">#09</span><span class="cat cat-red-team">Red Team</span></div>
+            <h3><span class="sr-only">#09: </span>Firewall & IDS Evasion</h3>
+            <p>Fragmentation, obfuscation, detection bypass techniques.</p>
+          </article>
+          <article class="lab" data-category="blue-team">
+            <div class="lab-top"><span class="num">#12</span><span class="cat cat-blue-team">Blue Team</span></div>
+            <h3><span class="sr-only">#12: </span>Endpoint Detection & Response</h3>
+            <p>Process monitoring, file integrity, behavioral analysis.</p>
+          </article>
+          <article class="lab" data-category="blue-team">
+            <div class="lab-top"><span class="num">#19</span><span class="cat cat-blue-team">Blue Team</span></div>
+            <h3><span class="sr-only">#19: </span>Log Analysis & Parsing</h3>
+            <p>Syslog, JSON parsing, timeline reconstruction.</p>
+          </article>
+          <article class="lab" data-category="blue-team">
+            <div class="lab-top"><span class="num">#30</span><span class="cat cat-blue-team">Blue Team</span></div>
+            <h3><span class="sr-only">#30: </span>Security Operations Playbooks</h3>
+            <p>Runbook automation, incident response workflows.</p>
+          </article>
+          <article class="lab" data-category="siem">
+            <div class="lab-top"><span class="num">#18</span><span class="cat cat-siem">SIEM</span></div>
+            <h3><span class="sr-only">#18: </span>Splunk SIEM Implementation</h3>
+            <p>Data ingestion, searching, alerting, dashboards.</p>
+          </article>
+          <article class="lab" data-category="siem">
+            <div class="lab-top"><span class="num">#23</span><span class="cat cat-siem">SIEM</span></div>
+            <h3><span class="sr-only">#23: </span>Alert Correlation & Tuning</h3>
+            <p>Rule optimization, false positive reduction, MITRE mapping.</p>
+          </article>
+          <article class="lab" data-category="siem">
+            <div class="lab-top"><span class="num">#29</span><span class="cat cat-siem">SIEM</span></div>
+            <h3><span class="sr-only">#29: </span>Log Aggregation Pipeline</h3>
+            <p>Logstash, data normalization, retention policies.</p>
+          </article>
+          <article class="lab" data-category="threat-intel">
+            <div class="lab-top"><span class="num">#14</span><span class="cat cat-threat-intel">Threat Intel</span></div>
+            <h3><span class="sr-only">#14: </span>OSINT & Threat Intelligence</h3>
+            <p>Open source intelligence gathering, threat feeds, TTPs.</p>
+          </article>
+          <article class="lab" data-category="threat-intel">
+            <div class="lab-top"><span class="num">#20</span><span class="cat cat-threat-intel">Threat Intel</span></div>
+            <h3><span class="sr-only">#20: </span>Phishing Campaign Analysis</h3>
+            <p>Email headers, infrastructure mapping, attribution.</p>
+          </article>
+          <article class="lab" data-category="threat-intel">
+            <div class="lab-top"><span class="num">#24</span><span class="cat cat-threat-intel">Threat Intel</span></div>
+            <h3><span class="sr-only">#24: </span>Malware Reverse Engineering</h3>
+            <p>Binary analysis, behavior analysis, IOC extraction.</p>
+          </article>
+          <article class="lab" data-category="tools">
+            <div class="lab-top"><span class="num">#10</span><span class="cat cat-tools">Tools</span></div>
+            <h3><span class="sr-only">#10: </span>Hashcat Password Cracking</h3>
+            <p>Hash identification, wordlist optimization, GPU acceleration.</p>
+          </article>
+          <article class="lab" data-category="tools">
+            <div class="lab-top"><span class="num">#11</span><span class="cat cat-tools">Tools</span></div>
+            <h3><span class="sr-only">#11: </span>Snort/Suricata IDS</h3>
+            <p>Rule writing, packet analysis, detection validation.</p>
+          </article>
+          <article class="lab" data-category="tools">
+            <div class="lab-top"><span class="num">#16</span><span class="cat cat-tools">Tools</span></div>
+            <h3><span class="sr-only">#16: </span>Wireshark Network Analysis</h3>
+            <p>Packet capture, protocol analysis, anomaly detection.</p>
+          </article>
+          <article class="lab" data-category="tools">
+            <div class="lab-top"><span class="num">#21</span><span class="cat cat-tools">Tools</span></div>
+            <h3><span class="sr-only">#21: </span>Nessus Vulnerability Scanning</h3>
+            <p>Scan configuration, result analysis, remediation tracking.</p>
+          </article>
+          <article class="lab" data-category="tools">
+            <div class="lab-top"><span class="num">#22</span><span class="cat cat-tools">Tools</span></div>
+            <h3><span class="sr-only">#22: </span>Security Baseline Hardening</h3>
+            <p>CIS benchmarks, system hardening, configuration compliance.</p>
+          </article>
+          <article class="lab" data-category="grc">
+            <div class="lab-top"><span class="num">#26</span><span class="cat cat-grc">GRC</span></div>
+            <h3><span class="sr-only">#26: </span>ISO27001 Implementation</h3>
+            <p>ISMS setup, control selection, compliance documentation.</p>
+          </article>
+          <article class="lab" data-category="grc">
+            <div class="lab-top"><span class="num">#27</span><span class="cat cat-grc">GRC</span></div>
+            <h3><span class="sr-only">#27: </span>Risk Register Management</h3>
+            <p>Risk identification, likelihood/impact scoring, mitigation planning.</p>
+          </article>
+          <article class="lab" data-category="grc">
+            <div class="lab-top"><span class="num">#28</span><span class="cat cat-grc">GRC</span></div>
+            <h3><span class="sr-only">#28: </span>Vulnerability Management Program</h3>
+            <p>Scanning automation, prioritization, SLA tracking.</p>
+          </article>
+          <article class="lab" data-category="purple-team">
+            <div class="lab-top"><span class="num">#33</span><span class="cat cat-purple-team">Purple Team</span></div>
+            <h3><span class="sr-only">#33: </span>Red Team vs Blue Team Exercise</h3>
+            <p>Simulated attack campaign, defense evaluation, improvement roadmap.</p>
+          </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources">
+        <div class="container">
+            <div class="cta">
+                <div class="resource reveal">
+                    <span class="eyebrow">Resources</span>
+                    <p class="small-note">Additional documentation, reports, and guides:</p>
+                    <h3>Resume (PDF)</h3>
+                    <p>Professional resume with skills, experience, education, and portfolio highlights.</p>
+                    <a href="downloads/Emmanuel_Kibet_Korir_Resume.pdf" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</a>
+                </div>
+                <div class="contact reveal" id="contact">
+                    <span class="eyebrow">Contact</span>
+                    <h2>Get In Touch</h2>
+                    <p>Open to opportunities in SOC operations, incident response, security engineering, and AI agent security.</p>
+                    <div class="contact-links">
+                        <a href="mailto:ekorir555@gmail.com" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+                        <a href="https://github.com/Korir555" class="btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+                        <a href="https://www.linkedin.com/in/emmanuel-korir-a98b32229/" class="btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
 
     <footer>
-        <p>&copy; 2026 Emmanuel Kibet Korir | Cybersecurity Portfolio | Open University of Kenya</p>
-        <p>Built with security-first mindset. All code production-ready.</p>
+        <div class="container foot">
+            <p>&copy; 2026 Emmanuel Kibet Korir | Cybersecurity Portfolio | Open University of Kenya</p>
+            <p>Built with security-first mindset. All code production-ready.</p>
+        </div>
     </footer>
 
     <script>
-        // Category filtering
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.dataset.filter;
-                
-                // Update active button
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                // Filter cards
-                document.querySelectorAll('.project-card[data-category]').forEach(card => {
-                    if (filter === 'all' || card.dataset.category === filter) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
+    (function(){
+        var root=document.documentElement;
+        // Theme toggle
+        var tt=document.getElementById('theme-toggle');
+        tt.addEventListener('click',function(){
+            var next=root.dataset.theme==='light'?'dark':'light';
+            root.dataset.theme=next;
+            try{localStorage.setItem('theme',next);}catch(e){}
+            var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=next==='light'?'#f6f8fc':'#0a0f1c';
         });
-    </script>
-
-        <script>
-        function filterProjects(category) {
-            // Update button states
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            
-            // Filter cards with animation
-            document.querySelectorAll('.project-card[data-category]').forEach(card => {
-                const matches = category === 'all' || card.dataset.category === category;
-                card.style.display = matches ? '' : 'none';
-                if (matches) {
-                    card.style.animation = 'fadeIn 0.3s ease-in';
-                }
-            });
+        // Mobile menu
+        var mb=document.getElementById('menu-btn'),nl=document.getElementById('nav-links');
+        mb.addEventListener('click',function(){var o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+        nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');mb.setAttribute('aria-expanded','false');});});
+        // Header border on scroll
+        var hd=document.querySelector('.site-header');
+        var onScroll=function(){hd.classList.toggle('scrolled',window.scrollY>8);};
+        window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+        // Lab filter (only the labs section)
+        var btns=document.querySelectorAll('.filter'),labs=document.querySelectorAll('#labs .lab');
+        btns.forEach(function(b){b.addEventListener('click',function(){
+            var f=b.dataset.filter;
+            btns.forEach(function(x){var on=x===b;x.classList.toggle('is-active',on);x.setAttribute('aria-pressed',on);});
+            labs.forEach(function(l){var show=f==='all'||l.dataset.category===f;l.hidden=!show;l.classList.toggle('show',show);});
+        });});
+        // Reveal on scroll
+        var els=document.querySelectorAll('.reveal');
+        if('IntersectionObserver' in window){
+            var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+            els.forEach(function(el){io.observe(el);});
+        }else{els.forEach(function(el){el.classList.add('in');});}
+        // Active nav link
+        var links=[].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+        if('IntersectionObserver' in window){
+            var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+            links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s);});
         }
-        </script></body>
+    })();
+    </script>
+</body>
 </html>
