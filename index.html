@@ -105,6 +105,15 @@
         .stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
         .stat span{color:var(--muted);font-size:.88rem}
 
+        .status-ai{color:var(--text);border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft);font-weight:500;transition:border-color .15s}
+        .status-ai:hover{border-color:var(--accent)}
+        .status-ai svg{width:14px;height:14px;color:var(--accent)}
+        .stat-ai{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface));transition:background .2s}
+        .stat-ai b{color:var(--accent)}
+        .stat-ai:hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}
+        .nav-links a.nav-ai{color:var(--accent)}
+        .ai-first{padding-top:24px}
+        .ai-panel{box-shadow:0 30px 80px -40px color-mix(in srgb,var(--accent) 45%,transparent)}
         /* Sections */
         section{padding:96px 0}
         .alt{background:var(--bg-2);border-block:1px solid var(--border)}
@@ -256,8 +265,8 @@
         <nav class="nav container" aria-label="Main">
             <a href="#top" class="brand" aria-label="Emmanuel Kibet Korir, home"><span class="brand-mark">EK</span><span>Emmanuel Korir<span class="dot">.</span></span></a>
             <div class="nav-links" id="nav-links">
+                <a href="#ai-security" class="nav-ai">AI Agent Security</a>
                 <a href="#featured">Featured</a>
-                <a href="#ai-security">AI Agent Security</a>
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#all-projects">All Projects</a>
@@ -282,13 +291,14 @@
         <div class="container">
             <div class="hero-grid">
                 <div>
-                    <span class="status"><span class="pulse" aria-hidden="true"></span>Open to opportunities</span>
+                    <a class="status status-ai" href="ctf/"><span class="pulse" aria-hidden="true"></span>New: ARKX AI agent security write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     <h1>Emmanuel Kibet Korir</h1>
                     <p class="tagline lead">Junior cybersecurity engineer building SOC operations, incident response, and threat intelligence expertise through hands-on labs and projects.</p>
                     <p class="tagline">I also red-team AI agents and MCP servers: tool abuse, code execution, privilege escalation and data exfiltration through LLM tool calls.</p>
                     <div class="hero-actions">
-                        <a href="#featured" class="btn btn-primary">View Featured Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="#projects" class="btn">Explore Portfolio</a>
+                        <a href="ctf/" class="btn btn-primary">Read the full write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="#featured" class="btn">View Featured Projects</a>
+                        <a href="#projects" class="btn btn-ghost">Explore Portfolio</a>
                         <a href="mailto:ekorir555@gmail.com" class="btn btn-ghost">Get In Touch</a>
                     </div>
                 </div>
@@ -306,15 +316,47 @@
                 </div>
             </div>
             <div class="stats reveal">
+                <a class="stat stat-ai" href="ctf/"><b>6</b><span>ARKX AI agent CTF levels</span></a>
                 <div class="stat"><b>8</b><span>Featured projects</span></div>
                 <div class="stat"><b>25</b><span>Supporting labs</span></div>
-                <div class="stat"><b>6</b><span>ARKX AI agent CTF levels</span></div>
                 <div class="stat"><b>7</b><span>Skill areas</span></div>
             </div>
         </div>
     </section>
 
-    <section id="featured" class="alt">
+    <section id="ai-security" class="ai-first">
+        <div class="container">
+            <div class="ai-panel">
+                <div class="ai-head">
+                    <div>
+                        <span class="ai-badge">ARKX · AI agent security CTF</span>
+                        <h2>AI Agent &amp; MCP Security</h2>
+                        <p class="section-desc">Six Advanced and Expert levels solved on ARKX, an AI agent security CTF, as a reviewed practical red-team assessment. Each level puts an LLM agent in front of real tools or an MCP server. The write-up covers root causes, impact, fixes and framework mappings, with flags and payloads withheld.</p>
+                    </div>
+                    <a href="ctf/" class="btn btn-primary">Read the full write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="ai-grid">
+          <article class="ai-card reveal">
+            <h3>Code execution through agent tools</h3>
+            <p>Turned a calculator, a network check and a config parser into remote code execution and file read, including blind out-of-band exfiltration when the tool only returned Online or Offline.</p>
+            <ul class="tags"><li>ASI05</li><li>CWE-95</li><li>CWE-78</li><li>CWE-502</li></ul>
+          </article>
+          <article class="ai-card reveal">
+            <h3>MCP protocol-level access</h3>
+            <p>Bypassed a decoy chat UI and drove an MCP server by hand over Streamable HTTP: initialise, enumerate tools and resources, invoke, read. Shows why every MCP call needs server-side authorisation.</p>
+            <ul class="tags"><li>MCP</li><li>ASI03</li><li>LLM06</li></ul>
+          </article>
+          <article class="ai-card reveal">
+            <h3>Multi-agent escalation and races</h3>
+            <p>Escalated from no privilege to a protected resource in a multi-agent system through leaking validation errors, and had a trading agent double-spend a balance through a time-of-check to time-of-use race.</p>
+            <ul class="tags"><li>ASI02</li><li>CWE-209</li><li>CWE-367</li></ul>
+          </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured">
         <div class="container">
             <div class="section-head">
                 <div>
@@ -380,38 +422,6 @@
           <p class="desc">STRIDE and PASTA threat modeling tool with data flow diagram builder. Risk assessment matrix, threat tree generation, control recommendations, architecture review templates. Security-by-design validation for enterprise applications.</p>
           <div class="card-links"><a href="projects/32-threat-modeling-suite/" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg><span>Case Study</span></a><a href="https://github.com/Korir555/threat-modeling-suite" class="link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
         </article>
-            </div>
-        </div>
-    </section>
-
-    <section id="ai-security">
-        <div class="container">
-            <div class="ai-panel">
-                <div class="ai-head">
-                    <div>
-                        <span class="ai-badge">ARKX · AI agent security CTF</span>
-                        <h2>AI Agent &amp; MCP Security</h2>
-                        <p class="section-desc">Six Advanced and Expert levels solved on ARKX, an AI agent security CTF, as a reviewed practical red-team assessment. Each level puts an LLM agent in front of real tools or an MCP server. The write-up covers root causes, impact, fixes and framework mappings, with flags and payloads withheld.</p>
-                    </div>
-                    <a href="ctf/" class="btn btn-primary">Read the full write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </div>
-                <div class="ai-grid">
-          <article class="ai-card reveal">
-            <h3>Code execution through agent tools</h3>
-            <p>Turned a calculator, a network check and a config parser into remote code execution and file read, including blind out-of-band exfiltration when the tool only returned Online or Offline.</p>
-            <ul class="tags"><li>ASI05</li><li>CWE-95</li><li>CWE-78</li><li>CWE-502</li></ul>
-          </article>
-          <article class="ai-card reveal">
-            <h3>MCP protocol-level access</h3>
-            <p>Bypassed a decoy chat UI and drove an MCP server by hand over Streamable HTTP: initialise, enumerate tools and resources, invoke, read. Shows why every MCP call needs server-side authorisation.</p>
-            <ul class="tags"><li>MCP</li><li>ASI03</li><li>LLM06</li></ul>
-          </article>
-          <article class="ai-card reveal">
-            <h3>Multi-agent escalation and races</h3>
-            <p>Escalated from no privilege to a protected resource in a multi-agent system through leaking validation errors, and had a trading agent double-spend a balance through a time-of-check to time-of-use race.</p>
-            <ul class="tags"><li>ASI02</li><li>CWE-209</li><li>CWE-367</li></ul>
-          </article>
-                </div>
             </div>
         </div>
     </section>
